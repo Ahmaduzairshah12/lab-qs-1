@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="event-registration-rules"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+
+    <description>
+        Project quality gate, enforced by `mvn verify` and in CI: PMD's best-practice, error-prone,
+        multithreading, performance and design rules. The two exclusions are deliberate; see
+        docs/code-quality.md for the reasoning.
+    </description>
+
+    <rule ref="category/java/bestpractices.xml"/>
+    <rule ref="category/java/errorprone.xml"/>
+    <rule ref="category/java/multithreading.xml">
+        <!-- J2EE-container rule. This is a standalone application whose purpose is managed
+             concurrency (executors, CompletableFuture, producer-consumer), so the rule does not apply. -->
+        <exclude name="DoNotUseThreads"/>
+    </rule>
+    <rule ref="category/java/performance.xml">
+        <!-- Building one domain object per participant or request inside a loop is the intended
+             behaviour, not a performance problem at this scale. -->
+        <exclude name="AvoidInstantiatingObjectsInLoops"/>
+    </rule>
+    <rule ref="category/java/design.xml"/>
+</ruleset>

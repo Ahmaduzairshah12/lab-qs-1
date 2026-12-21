@@ -1,0 +1,50 @@
+﻿=== University Tech Conference: concurrent registration demo ===
+Producer-consumer: 4 producer threads -> bounded queue (32) -> 8 worker threads
+120 participants, simulated processing time 5 ms per request
+
+Live results (worker thread, participant, session, outcome):
+  [registration-worker-1] P066 -> KEYNOTE     : CONFIRMED
+  [registration-worker-8] P031 -> KEYNOTE     : CONFIRMED
+  [registration-worker-4] P083 -> AI-WORKSHOP : CONFIRMED
+  [registration-worker-2] P061 -> CYBER-SEC   : CONFIRMED
+  [registration-worker-6] P075 -> KEYNOTE     : CONFIRMED
+  [registration-worker-5] P012 -> AI-WORKSHOP : CONFIRMED
+  [registration-worker-7] P018 -> AI-WORKSHOP : CONFIRMED
+  [registration-worker-3] P067 -> CLOUD-LAB   : CONFIRMED
+  [registration-worker-1] P051 -> CYBER-SEC   : CONFIRMED
+  [registration-worker-2] P039 -> CLOUD-LAB   : CONFIRMED
+  [registration-worker-4] P100 -> CLOUD-LAB   : CONFIRMED
+  [registration-worker-6] P018 -> CLOUD-LAB   : CONFIRMED
+  [registration-worker-8] P085 -> KEYNOTE     : CONFIRMED
+  [registration-worker-7] P083 -> KEYNOTE     : CONFIRMED
+  [registration-worker-3] P065 -> CLOUD-LAB   : CONFIRMED
+  [registration-worker-5] P034 -> AI-WORKSHOP : CONFIRMED
+  [registration-worker-1] P110 -> AI-WORKSHOP : CONFIRMED
+  [registration-worker-2] P003 -> AI-WORKSHOP : CONFIRMED
+  [registration-worker-8] P008 -> CYBER-SEC   : CONFIRMED
+  [registration-worker-7] P120 -> CYBER-SEC   : CONFIRMED
+  ... (remaining results processed concurrently, summarised below)
+
+Processed 254 requests in 199 ms on 8 worker threads (about 1270 ms if processed one at a time)
+
+Outcome counts:
+  CONFIRMED           127
+  DUPLICATE             9
+  SESSION_FULL        118
+  SESSION_NOT_FOUND     0
+
+Session capacity check:
+  SESSION         TAKEN CAPACITY
+  AI-WORKSHOP        25       25
+  CLOUD-LAB          20       20
+  CYBER-SEC          15       15
+  KEYNOTE            67      100
+  OK: no session exceeded its capacity.
+
+CompletableFuture demo: late participant registers for 3 sessions in parallel
+  [async-registration-1 ] KEYNOTE     : CONFIRMED    Confirmed as REG-000128
+  [async-registration-2 ] CLOUD-LAB   : SESSION_FULL CLOUD-LAB has no seats left
+  [async-registration-3 ] CYBER-SEC   : SESSION_FULL CYBER-SEC has no seats left
+
+Registration records: 128 written to C:\Users\Cyber Lab\AppData\Local\Temp\claude\s\505432753274\scratchpad\demo-records.csv
+Records per session: {AI-WORKSHOP=25, CLOUD-LAB=20, CYBER-SEC=15, KEYNOTE=68}

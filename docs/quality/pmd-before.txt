@@ -1,0 +1,39 @@
+﻿PMD 7.7.0 analysis BEFORE fixes (ruleset: bestpractices, errorprone, multithreading, performance, design)
+Total violations: 36
+
+event-app/ConcurrentRegistrationDemo.java:75 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+event-app/ConcurrentRegistrationDemo.java:78 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+event-app/ConcurrentRegistrationDemo.java:88 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+event-app/ConcurrentRegistrationDemo.java:94 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+event-app/ConcurrentRegistrationDemo.java:95 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+event-app/ConcurrentRegistrationDemo.java:96 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+event-app/ConcurrentRegistrationDemo.java:106 [Performance/AvoidInstantiatingObjectsInLoops] Avoid instantiating new objects inside loops
+event-app/ConcurrentRegistrationDemo.java:108 [Performance/AvoidInstantiatingObjectsInLoops] Avoid instantiating new objects inside loops
+event-app/ConcurrentRegistrationDemo.java:129 [Multithreading/UseConcurrentHashMap] If you run in Java5 or newer and have concurrent access, you should use the ConcurrentHashMap implementation
+event-app/ConcurrentRegistrationDemo.java:139 [Multithreading/UseConcurrentHashMap] If you run in Java5 or newer and have concurrent access, you should use the ConcurrentHashMap implementation
+event-app/ConcurrentRegistrationDemo.java:145 [Multithreading/UseConcurrentHashMap] If you run in Java5 or newer and have concurrent access, you should use the ConcurrentHashMap implementation
+event-app/EventRegistrationApp.java:42 [Design/SignatureDeclareThrowsException] A method/constructor should not explicitly throw java.lang.Exception
+event-app/EventRegistrationApp.java:124 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+event-app/SimulatedLatencyProcessor.java:32 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+event-common/RegistrationResult.java:25 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/AsyncRegistrationService.java:21 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/AsyncRegistrationService.java:28 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/AsyncRegistrationService.java:58 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/AsyncRegistrationService.java:60 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/AsyncRegistrationService.java:61 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/AsyncRegistrationService.java:64 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/AsyncRegistrationService.java:65 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/DefaultRegistrationProcessor.java:54 [Design/AvoidCatchingGenericException] Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+participant-registration/NamedThreadFactory.java:18 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/NamedThreadFactory.java:19 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/RegistrationQueueProcessor.java:38 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/RegistrationQueueProcessor.java:50 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/RegistrationQueueProcessor.java:52 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/RegistrationQueueProcessor.java:92 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/RegistrationQueueProcessor.java:99 [Design/AvoidCatchingGenericException] Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+participant-registration/RegistrationQueueProcessor.java:119 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/RegistrationQueueProcessor.java:120 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/RegistrationQueueProcessor.java:121 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/RegistrationQueueProcessor.java:124 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/RegistrationQueueProcessor.java:125 [Multithreading/DoNotUseThreads] To be compliant to J2EE, a webapp should not use any thread.
+participant-registration/RegistrationQueueProcessor.java:136 [Performance/AvoidInstantiatingObjectsInLoops] Avoid instantiating new objects inside loops
