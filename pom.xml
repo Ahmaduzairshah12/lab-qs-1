@@ -12,6 +12,10 @@
     <name>Event Registration System</name>
     <description>Small-scale, concurrent event registration system for a university technical conference.</description>
 
+    <modules>
+        <module>event-common</module>
+    </modules>
+
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
