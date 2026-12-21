@@ -1,0 +1,170 @@
+﻿[INFO] Scanning for projects...
+[INFO] Loaded 24986 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Event Registration System                                          [pom]
+[INFO] Session Management                                                 [jar]
+[INFO] 
+[INFO] --------< com.university.conference:event-registration-system >---------
+[INFO] Building Event Registration System 1.0.0-SNAPSHOT                  [1/2]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] ------------< com.university.conference:session-management >------------
+[INFO] Building Session Management 1.0.0-SNAPSHOT                         [2/2]
+[INFO]   from session-management\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ session-management ---
+[INFO] skip non existing resourceDirectory C:\Users\Cyber Lab\event-registration-system\session-management\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ session-management ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ session-management ---
+[INFO] skip non existing resourceDirectory C:\Users\Cyber Lab\event-registration-system\session-management\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ session-management ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ session-management ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.university.conference.session.ConferenceSessionTest
+[INFO] Running com.university.conference.session.ConferenceSessionTest$Concurrent
+[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 0.041 s <<< FAILURE! -- in com.university.conference.session.ConferenceSessionTest$Concurrent
+[ERROR] com.university.conference.session.ConferenceSessionTest$Concurrent.neverExceedsCapacityUnderContention -- Time elapsed: 0.027 s <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.UnsupportedOperationException: Not implemented yet
+	at java.base/java.util.concurrent.FutureTask.report(FutureTask.java:122)
+	at java.base/java.util.concurrent.FutureTask.get(FutureTask.java:205)
+	at com.university.conference.session.ConferenceSessionTest$Concurrent.runConcurrently(ConferenceSessionTest.java:124)
+	at com.university.conference.session.ConferenceSessionTest$Concurrent.neverExceedsCapacityUnderContention(ConferenceSessionTest.java:88)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.UnsupportedOperationException: Not implemented yet
+	at com.university.conference.session.ConferenceSession.reserveSeat(ConferenceSession.java:33)
+	at com.university.conference.session.ConferenceSessionTest$Concurrent.lambda$neverExceedsCapacityUnderContention$0(ConferenceSessionTest.java:88)
+	at com.university.conference.session.ConferenceSessionTest$Concurrent.lambda$runConcurrently$4(ConferenceSessionTest.java:118)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+
+[ERROR] com.university.conference.session.ConferenceSessionTest$Concurrent.registersSameParticipantOnlyOnce -- Time elapsed: 0.003 s <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.UnsupportedOperationException: Not implemented yet
+	at java.base/java.util.concurrent.FutureTask.report(FutureTask.java:122)
+	at java.base/java.util.concurrent.FutureTask.get(FutureTask.java:205)
+	at com.university.conference.session.ConferenceSessionTest$Concurrent.runConcurrently(ConferenceSessionTest.java:124)
+	at com.university.conference.session.ConferenceSessionTest$Concurrent.registersSameParticipantOnlyOnce(ConferenceSessionTest.java:101)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.UnsupportedOperationException: Not implemented yet
+	at com.university.conference.session.ConferenceSession.reserveSeat(ConferenceSession.java:33)
+	at com.university.conference.session.ConferenceSessionTest$Concurrent.lambda$registersSameParticipantOnlyOnce$2(ConferenceSessionTest.java:101)
+	at com.university.conference.session.ConferenceSessionTest$Concurrent.lambda$runConcurrently$4(ConferenceSessionTest.java:118)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+
+[INFO] Running com.university.conference.session.ConferenceSessionTest$SingleThreaded
+[ERROR] Tests run: 5, Failures: 1, Errors: 4, Skipped: 0, Time elapsed: 0.014 s <<< FAILURE! -- in com.university.conference.session.ConferenceSessionTest$SingleThreaded
+[ERROR] com.university.conference.session.ConferenceSessionTest$SingleThreaded.reservesSeatForNewParticipant -- Time elapsed: 0.002 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at com.university.conference.session.ConferenceSession.reserveSeat(ConferenceSession.java:33)
+	at com.university.conference.session.ConferenceSessionTest$SingleThreaded.reservesSeatForNewParticipant(ConferenceSessionTest.java:33)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] com.university.conference.session.ConferenceSessionTest$SingleThreaded.cancellingFreesSeat -- Time elapsed: 0 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at com.university.conference.session.ConferenceSession.reserveSeat(ConferenceSession.java:33)
+	at com.university.conference.session.ConferenceSessionTest$SingleThreaded.cancellingFreesSeat(ConferenceSessionTest.java:65)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] com.university.conference.session.ConferenceSessionTest$SingleThreaded.rejectsReservationWhenFull -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at com.university.conference.session.ConferenceSession.reserveSeat(ConferenceSession.java:33)
+	at com.university.conference.session.ConferenceSessionTest$SingleThreaded.rejectsReservationWhenFull(ConferenceSessionTest.java:54)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] com.university.conference.session.ConferenceSessionTest$SingleThreaded.rejectsDuplicateReservation -- Time elapsed: 0.001 s <<< ERROR!
+java.lang.UnsupportedOperationException: Not implemented yet
+	at com.university.conference.session.ConferenceSession.reserveSeat(ConferenceSession.java:33)
+	at com.university.conference.session.ConferenceSessionTest$SingleThreaded.rejectsDuplicateReservation(ConferenceSessionTest.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] com.university.conference.session.ConferenceSessionTest$SingleThreaded.rejectsNonPositiveCapacity -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at com.university.conference.session.ConferenceSessionTest$SingleThreaded.rejectsNonPositiveCapacity(ConferenceSessionTest.java:75)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.067 s -- in com.university.conference.session.ConferenceSessionTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ConferenceSessionTest$SingleThreaded.rejectsNonPositiveCapacity:75 Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+[ERROR] Errors: 
+[ERROR]   ConferenceSessionTest$Concurrent.neverExceedsCapacityUnderContention:88->runConcurrently:124 � Execution java.lang.UnsupportedOperationException: Not implemented yet
+[ERROR]   ConferenceSessionTest$Concurrent.registersSameParticipantOnlyOnce:101->runConcurrently:124 � Execution java.lang.UnsupportedOperationException: Not implemented yet
+[ERROR]   ConferenceSessionTest$SingleThreaded.cancellingFreesSeat:65 � UnsupportedOperation Not implemented yet
+[ERROR]   ConferenceSessionTest$SingleThreaded.rejectsDuplicateReservation:43 � UnsupportedOperation Not implemented yet
+[ERROR]   ConferenceSessionTest$SingleThreaded.rejectsReservationWhenFull:54 � UnsupportedOperation Not implemented yet
+[ERROR]   ConferenceSessionTest$SingleThreaded.reservesSeatForNewParticipant:33 � UnsupportedOperation Not implemented yet
+[INFO] 
+[ERROR] Tests run: 7, Failures: 1, Errors: 6, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Event Registration System 1.0.0-SNAPSHOT:
+[INFO] 
+[INFO] Event Registration System .......................... SUCCESS [  0.002 s]
+[ERROR] Session Management ................................. FAILURE [  1.740 s]
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.911 s
+[INFO] Finished at: 2026-12-20T20:34:11-08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project session-management: There are test failures.
+[ERROR] 
+[ERROR] See C:\Users\Cyber Lab\event-registration-system\session-management\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :session-management
