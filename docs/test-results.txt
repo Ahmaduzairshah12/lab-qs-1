@@ -1,0 +1,51 @@
+﻿JUnit test execution results - mvn clean verify
+Generated: 
+2026-12-20 20:43
+  |  Java 17.0.12  |  Apache Maven 3.10.3
+
+[INFO] Reactor Build Order:
+[INFO] Building Event Registration System 1.0.0-SNAPSHOT                  [1/6]
+[INFO] Building Event Common 1.0.0-SNAPSHOT                               [2/6]
+[INFO] Running com.university.conference.common.ParticipantTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.164 s -- in com.university.conference.common.ParticipantTest
+[INFO] Running com.university.conference.common.RegistrationRequestTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.081 s -- in com.university.conference.common.RegistrationRequestTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Building Session Management 1.0.0-SNAPSHOT                         [3/6]
+[INFO] Running com.university.conference.session.ConferenceSessionTest
+[INFO] Running com.university.conference.session.ConferenceSessionTest$Concurrent
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.079 s -- in com.university.conference.session.ConferenceSessionTest$Concurrent
+[INFO] Running com.university.conference.session.ConferenceSessionTest$SingleThreaded
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.university.conference.session.ConferenceSessionTest$SingleThreaded
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.117 s -- in com.university.conference.session.ConferenceSessionTest
+[INFO] Running com.university.conference.session.InMemorySessionServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.university.conference.session.InMemorySessionServiceTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Building Registration Records 1.0.0-SNAPSHOT                       [4/6]
+[INFO] Running com.university.conference.records.InMemoryRegistrationRecordRepositoryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.107 s -- in com.university.conference.records.InMemoryRegistrationRecordRepositoryTest
+[INFO] Running com.university.conference.records.RegistrationReportGeneratorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.university.conference.records.RegistrationReportGeneratorTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Building Participant Registration 1.0.0-SNAPSHOT                   [5/6]
+[INFO] Running com.university.conference.registration.AsyncRegistrationServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.179 s -- in com.university.conference.registration.AsyncRegistrationServiceTest
+[INFO] Running com.university.conference.registration.DefaultRegistrationProcessorTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in com.university.conference.registration.DefaultRegistrationProcessorTest
+[INFO] Running com.university.conference.registration.RegistrationQueueProcessorTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in com.university.conference.registration.RegistrationQueueProcessorTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Building Event App 1.0.0-SNAPSHOT                                  [6/6]
+[INFO] Running com.university.conference.app.ConcurrentRegistrationDemoTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.205 s -- in com.university.conference.app.ConcurrentRegistrationDemoTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Reactor Summary for Event Registration System 1.0.0-SNAPSHOT:
+[INFO] Event Registration System .......................... SUCCESS [  2.392 s]
+[INFO] Event Common ....................................... SUCCESS [  5.203 s]
+[INFO] Session Management ................................. SUCCESS [  1.848 s]
+[INFO] Registration Records ............................... SUCCESS [  1.691 s]
+[INFO] Participant Registration ........................... SUCCESS [  1.933 s]
+[INFO] Event App .......................................... SUCCESS [  1.802 s]
+[INFO] BUILD SUCCESS
+[INFO] Total time:  15.057 s
+[INFO] Finished at: 2026-12-20T20:43:14-08:00
