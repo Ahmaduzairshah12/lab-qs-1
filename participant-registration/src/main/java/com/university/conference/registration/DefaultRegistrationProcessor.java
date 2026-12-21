@@ -46,14 +46,15 @@ public class DefaultRegistrationProcessor implements RegistrationProcessor {
     }
 
     private RegistrationResult confirm(RegistrationRequest request) {
+        RegistrationRecord record = null;
         try {
-            RegistrationRecord record = recordRepository.create(request.participant(), request.sessionId(),
-                    clock.instant());
-            return RegistrationResult.of(request, RegistrationStatus.CONFIRMED,
-                    "Confirmed as " + record.recordId());
-        } catch (RuntimeException e) {
-            sessionService.cancelSeat(request.sessionId(), request.participant().id());
-            throw e;
+            record = recordRepository.create(request.participant(), request.sessionId(), clock.instant());
+        } finally {
+            if (record == null) {
+                // Recording failed (any exception or error): give the seat back so capacity is not lost.
+                sessionService.cancelSeat(request.sessionId(), request.participant().id());
+            }
         }
+        return RegistrationResult.of(request, RegistrationStatus.CONFIRMED, "Confirmed as " + record.recordId());
     }
 }

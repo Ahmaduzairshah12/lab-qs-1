@@ -39,7 +39,7 @@ public final class EventRegistrationApp {
         this.out = out;
     }
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) throws InterruptedException, IOException {
         Path csvPath = Path.of(args.length > 0 ? args[0] : "registration-records.csv");
         new EventRegistrationApp(System.out).run(DemoSettings.defaults(), csvPath);
     }

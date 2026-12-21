@@ -93,6 +93,9 @@ public class RegistrationQueueProcessor implements AutoCloseable {
         }
     }
 
+    // A worker must survive any failure in one request and report it through that request's future,
+    // otherwise the caller would wait forever and the pool would lose a consumer.
+    @SuppressWarnings("PMD.AvoidCatchingGenericException")
     private void handle(PendingRegistration pending) {
         try {
             pending.result().complete(processor.process(pending.request()));
