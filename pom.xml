@@ -16,6 +16,7 @@
         <module>event-common</module>
         <module>session-management</module>
         <module>registration-records</module>
+        <module>participant-registration</module>
     </modules>
 
     <properties>
@@ -52,6 +53,11 @@
             <dependency>
                 <groupId>${project.groupId}</groupId>
                 <artifactId>registration-records</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>participant-registration</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>
