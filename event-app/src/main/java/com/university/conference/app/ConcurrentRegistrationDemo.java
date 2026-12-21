@@ -1,6 +1,7 @@
 package com.university.conference.app;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
@@ -14,6 +15,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.ToIntFunction;
 import java.util.stream.Collectors;
 
 import com.university.conference.common.Participant;
@@ -125,25 +128,27 @@ public class ConcurrentRegistrationDemo {
         return share;
     }
 
+    /** Counts results per status, listing every status (zero included) in declaration order. */
     private static Map<RegistrationStatus, Long> countByStatus(List<RegistrationResult> results) {
-        Map<RegistrationStatus, Long> counts = new EnumMap<>(RegistrationStatus.class);
-        for (RegistrationStatus status : RegistrationStatus.values()) {
-            counts.put(status, 0L);
-        }
-        counts.putAll(results.stream()
-                .collect(Collectors.groupingBy(RegistrationResult::status, Collectors.counting())));
-        return counts;
+        return Arrays.stream(RegistrationStatus.values())
+                .collect(Collectors.toMap(Function.identity(),
+                        status -> results.stream().filter(result -> result.status() == status).count(),
+                        Long::sum,
+                        () -> new EnumMap<>(RegistrationStatus.class)));
     }
 
     private Map<String, Integer> seatsTaken() {
-        Map<String, Integer> taken = new LinkedHashMap<>();
-        sessionService.listSessions().forEach(s -> taken.put(s.getId(), s.getRegisteredCount()));
-        return taken;
+        return sessionProperty(ConferenceSession::getRegisteredCount);
     }
 
     private Map<String, Integer> capacities() {
-        Map<String, Integer> capacity = new LinkedHashMap<>();
-        sessionService.listSessions().forEach(s -> capacity.put(s.getId(), s.getCapacity()));
-        return capacity;
+        return sessionProperty(ConferenceSession::getCapacity);
+    }
+
+    /** Builds an unmodifiable, id-ordered map of one property per session. */
+    private Map<String, Integer> sessionProperty(ToIntFunction<ConferenceSession> property) {
+        return Collections.unmodifiableMap(sessionService.listSessions().stream()
+                .collect(Collectors.toMap(ConferenceSession::getId, property::applyAsInt,
+                        Integer::sum, LinkedHashMap::new)));
     }
 }
